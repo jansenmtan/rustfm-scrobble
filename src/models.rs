@@ -215,6 +215,8 @@ pub mod metadata {
         /// Scrobbles without timestamps are automatically assigned a timestamp of the current time when
         /// submitted via [`Scrobbler::scrobble`] or [`Scrobbler::scrobble_batch`]. Timestamps only need to be 
         /// explicitly set when you are submitting a Scrobble at a point in the past, or in the future.
+        /// Scrobbles set with timestamps older than two weeks before the current moment will fail to
+        /// scrobble.
         /// 
         /// [`Scrobble::new`]: struct.Scrobble.html#method.new
         /// [`Scrobbler::scrobble`]: struct.Scrobbler.html#method.scrobble
